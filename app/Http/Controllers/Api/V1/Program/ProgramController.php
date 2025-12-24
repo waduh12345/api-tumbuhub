@@ -60,8 +60,8 @@ class ProgramController extends Controller
         $model->each(function ($item) {
             $original = $item->getFirstMedia('original');
 
-            $item->original = $original ? $original->getUrl() : null;
-            $item->avif = $original ? $original->getUrl('avif') : null;
+            $item->original = $original?->getUrl();
+            $item->avif = $original?->getUrl('avif');
         });
 
         return $this->responseWithSuccess($model);
@@ -74,8 +74,8 @@ class ProgramController extends Controller
         // Original image
         $original = $model->getFirstMedia('original');
 
-        $model->original = $original->getUrl();
-        $model->avif = $original->getUrl('avif');
+        $model->original = $original?->getUrl();
+        $model->avif = $original?->getUrl('avif');
 
         return $this->responseWithSuccess($model);
     }
