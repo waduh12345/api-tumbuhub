@@ -20,6 +20,7 @@ class RegisterController extends Controller
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
+            'referral' => randomString(),
             'password' => bcrypt($request->password),
         ]);
 

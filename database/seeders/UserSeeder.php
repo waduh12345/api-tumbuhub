@@ -18,6 +18,7 @@ class UserSeeder extends Seeder
             ],
             [
                 'name' => 'Super Admin',
+                'referral' => randomString(),
                 'password' => bcrypt('password'),
             ],
         );
@@ -32,6 +33,7 @@ class UserSeeder extends Seeder
             ],
             [
                 'name' => 'User',
+                'referral' => randomString(),
                 'password' => bcrypt('password'),
             ],
         );

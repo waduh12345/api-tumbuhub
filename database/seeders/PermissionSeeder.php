@@ -41,6 +41,18 @@ class PermissionSeeder extends Seeder
         'update'.User::class,
     ];
 
+    // List owner permissions
+    private $ownerPermissions = [
+        'view'.User::class,
+        'update'.User::class,
+    ];
+
+    // List sales permissions
+    private $salesPermissions = [
+        'view'.User::class,
+        'update'.User::class,
+    ];
+
     /**
      * Run the database seeds.
      */
@@ -55,6 +67,8 @@ class PermissionSeeder extends Seeder
         // Create roles
         $roleSuperAdmin = Role::findOrCreate('superadmin', $this->guardName);
         $roleUser = Role::findOrCreate('user', $this->guardName);
+        $roleOwner = Role::findOrCreate('owner', $this->guardName);
+        $roleSales = Role::findOrCreate('sales', $this->guardName);
 
         // Loop through each model and create permissions
         foreach ($this->prefixPermission as $permission) {
@@ -71,6 +85,16 @@ class PermissionSeeder extends Seeder
                 // Assign permissions to roles
                 if (in_array($permissionName, $this->userPermissions)) {
                     $roleUser->givePermissionTo($permissionName);
+                }
+
+                // Assign permissions to owner role
+                if (in_array($permissionName, $this->ownerPermissions)) {
+                    $roleOwner->givePermissionTo($permissionName);
+                }
+
+                // Assign permissions to sales role
+                if (in_array($permissionName, $this->salesPermissions)) {
+                    $roleSales->givePermissionTo($permissionName);
                 }
 
                 // Exclude superadmin permissions

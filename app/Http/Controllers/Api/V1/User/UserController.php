@@ -70,13 +70,10 @@ class UserController extends Controller
             'status' => 'required|boolean',
         ]);
         $data['password'] = bcrypt($data['password']);
+        $data['referral'] = randomString();
+
         // Assign role to user
         $role = Role::find($data['role_id']);
-
-        // If role is teacher, student or guardian reject the request
-        if (in_array($role->name, ['teacher', 'student', 'guardian'])) {
-            return $this->responseWithError('Cannot assign this role to user. Please use specific endpoints for creating teachers, students, or guardians.', 422);
-        }
 
         $model = User::create($data);
 
@@ -98,14 +95,14 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,'.$model->id,
             'phone' => 'nullable|string|max:255|unique:users,phone,'.$model->id,
+            'referral' => 'nullable|string|unique:users,referral,'.$model->id,
             'status' => 'required|boolean',
         ]);
         // Assign role to user
         $role = Role::find($data['role_id']);
 
-        // If role is teacher, student or guardian reject the request
-        if (in_array($role->name, ['teacher', 'student', 'guardian'])) {
-            return $this->responseWithError('Cannot assign this role to user. Please use specific endpoints for creating teachers, students, or guardians.', 422);
+        if ($request->filled('referral')) {
+            $data['referral'] = $data['referral'];
         }
 
         $model->syncRoles([$role]);

@@ -31,6 +31,8 @@ class User extends Authenticatable implements HasMedia
         'name',
         'email',
         'password',
+        'referral',
+        'is_corporate',
     ];
 
     /**
@@ -55,6 +57,7 @@ class User extends Authenticatable implements HasMedia
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_corporate' => 'boolean',
         ];
     }
 

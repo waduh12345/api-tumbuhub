@@ -57,6 +57,7 @@ class AuthenticatedController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
             'phone' => 'nullable|unique:users,phone,' . $user->id,
+            'referral' => 'nullable|string|unique:users,referral,' . $user->id,
             'password' => 'nullable|string|min:8|confirmed',
             'image' => 'nullable|image|max:2048', // Optional profile image
         ]);
@@ -64,6 +65,10 @@ class AuthenticatedController extends Controller
         $user->name = $request->name;
         $user->email = $request->email;
         $user->phone = $request->phone;
+
+        if ($request->filled('referral')) {
+            $user->referral = $request->referral;
+        }
 
         if ($request->filled('password')) {
             $user->password = bcrypt($request->password);
