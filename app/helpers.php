@@ -18,9 +18,9 @@ function randomString($length = 8, $timestamp = true)
         $referralCode .= $characters[random_int(0, strlen($characters) - 1)];
     }
 
-    if (!$timestamp) {
+    if (! $timestamp) {
         return $referralCode;
     }
 
-    return $referralCode . time();
+    return $referralCode.time();
 }

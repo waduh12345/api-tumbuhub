@@ -18,7 +18,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements HasMedia
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasApiTokens, HasFactory, HasRoles, Notifiable, TwoFactorAuthenticatable, InteractsWithMedia;
+    use HasApiTokens, HasFactory, HasRoles, InteractsWithMedia, Notifiable, TwoFactorAuthenticatable;
 
     protected $guard_name = 'api';
 
@@ -83,5 +83,22 @@ class User extends Authenticatable implements HasMedia
     public function isUser()
     {
         return $this->hasRole('user');
+    }
+
+    #[Scope]
+    public function isOwner()
+    {
+        return $this->hasRole('owner');
+    }
+
+    #[Scope]
+    public function isSales()
+    {
+        return $this->hasRole('sales');
+    }
+
+    public function programs()
+    {
+        return $this->hasMany(Program\Program::class, 'owner_id');
     }
 }

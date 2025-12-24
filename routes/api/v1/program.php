@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::group([
+    'prefix' => 'program',
+    'as' => 'program.',
+    'middleware' => ['auth:api'],
+], function () {
+    // Categories Routes
+    Route::get('/categories', [\App\Http\Controllers\Api\V1\Program\ProgramCategoryController::class, 'index'])->name('categories.index');
+    Route::get('/categories/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramCategoryController::class, 'show'])->name('categories.show');
+    Route::post('/categories', [\App\Http\Controllers\Api\V1\Program\ProgramCategoryController::class, 'store'])->name('categories.store');
+    Route::put('/categories/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramCategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/categories/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramCategoryController::class, 'destroy'])->name('categories.destroy');
+
+    // Programs Routes
+    Route::get('/programs', [\App\Http\Controllers\Api\V1\Program\ProgramController::class, 'index'])->name('programs.index');
+    Route::get('/programs/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramController::class, 'show'])->name('programs.show');
+    Route::post('/programs', [\App\Http\Controllers\Api\V1\Program\ProgramController::class, 'store'])->name('programs.store');
+    Route::put('/programs/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramController::class, 'update'])->name('programs.update');
+    Route::delete('/programs/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramController::class, 'destroy'])->name('programs.destroy');
+
+    // Sales Routes
+    Route::get('/sales', [\App\Http\Controllers\Api\V1\Program\ProgramSalesController::class, 'index'])->name('sales.index');
+    Route::get('/sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramSalesController::class, 'show'])->name('sales.show');
+    Route::post('/sales', [\App\Http\Controllers\Api\V1\Program\ProgramSalesController::class, 'store'])->name('sales.store');
+    Route::put('/sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramSalesController::class, 'update'])->name('sales.update');
+    Route::delete('/sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramSalesController::class, 'destroy'])->name('sales.destroy');
+
+    // Registrations Routes
+    Route::get('/registrations', [\App\Http\Controllers\Api\V1\Program\ProgramRegistrationController::class, 'index'])->name('registrations.index');
+    Route::get('/registrations/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramRegistrationController::class, 'show'])->name('registrations.show');
+    Route::post('/registrations', [\App\Http\Controllers\Api\V1\Program\ProgramRegistrationController::class, 'store'])->name('registrations.store');
+    Route::put('/registrations/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramRegistrationController::class, 'update'])->name('registrations.update');
+    Route::delete('/registrations/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramRegistrationController::class, 'destroy'])->name('registrations.destroy');
+});
