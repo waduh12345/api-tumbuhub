@@ -68,6 +68,7 @@ class UserController extends Controller
             'email' => 'required|string|email|max:255|unique:users,email',
             'phone' => 'nullable|string|unique:users,phone',
             'password' => 'required|string|min:8|confirmed',
+            'is_corporate' => 'required|boolean',
             'status' => 'required|in:'.implode(',', UserStatusEnum::toArray()),
         ]);
         $data['password'] = bcrypt($data['password']);
@@ -97,6 +98,7 @@ class UserController extends Controller
             'email' => 'required|string|email|max:255|unique:users,email,'.$model->id,
             'phone' => 'nullable|string|max:255|unique:users,phone,'.$model->id,
             'referral' => 'nullable|string|unique:users,referral,'.$model->id,
+            'is_corporate' => 'required|boolean',
             'status' => 'required|in:'.implode(',', UserStatusEnum::toArray()),
         ]);
         // Assign role to user
