@@ -27,4 +27,7 @@ Route::group(['prefix' => 'v1', 'as' => 'api.v1.'], function () {
 
     // Public Routes
     require 'v1/public.php';
+
+    // Notification Routes
+    require 'v1/notification.php';
 });

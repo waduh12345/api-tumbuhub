@@ -22,6 +22,7 @@ Route::group([
     Route::delete('/programs/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramController::class, 'destroy'])->name('programs.destroy');
 
     // Sales Routes
+    Route::post('/sales/export', [\App\Http\Controllers\Api\V1\Program\Excel\ProgramSalesExportImportController::class, 'export'])->name('sales.export');
     Route::get('/sales', [\App\Http\Controllers\Api\V1\Program\ProgramSalesController::class, 'index'])->name('sales.index');
     Route::get('/sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramSalesController::class, 'show'])->name('sales.show');
     Route::post('/sales', [\App\Http\Controllers\Api\V1\Program\ProgramSalesController::class, 'store'])->name('sales.store');
@@ -29,6 +30,7 @@ Route::group([
     Route::delete('/sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramSalesController::class, 'destroy'])->name('sales.destroy');
 
     // Registrations Routes
+    Route::post('/registrations/export', [\App\Http\Controllers\Api\V1\Program\Excel\ProgramRegistrationExportImportController::class, 'export'])->name('registrations.export');
     Route::get('/registrations', [\App\Http\Controllers\Api\V1\Program\ProgramRegistrationController::class, 'index'])->name('registrations.index');
     Route::get('/registrations/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramRegistrationController::class, 'show'])->name('registrations.show');
     Route::post('/registrations', [\App\Http\Controllers\Api\V1\Program\ProgramRegistrationController::class, 'store'])->name('registrations.store');

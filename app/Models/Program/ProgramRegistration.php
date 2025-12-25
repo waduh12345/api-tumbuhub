@@ -34,4 +34,9 @@ class ProgramRegistration extends Model
     {
         return $this->belongsTo(Program::class, 'program_id');
     }
+
+    public function sales()
+    {
+        return $this->belongsTo(\App\Models\User::class, 'sales_id');
+    }
 }

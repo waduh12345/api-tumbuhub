@@ -7,6 +7,9 @@ Route::group([
     'as' => 'user.',
     'middleware' => ['auth:api'],
 ], function () {
+    // Export Import User Routes
+    Route::post('/users/export', [App\Http\Controllers\Api\V1\User\Excel\UserExportImportController::class, 'export'])->name('users.export');
+
     // Users Routes
     Route::get('/users', [App\Http\Controllers\Api\V1\User\UserController::class, 'index'])->name('users.index');
     Route::get('/users/{model}', [App\Http\Controllers\Api\V1\User\UserController::class, 'show'])->name('users.show');
