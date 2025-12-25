@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1\Dashboard;
+
+use App\Http\Controllers\Controller;
+use App\Models\Program\Program;
+use App\Models\Program\ProgramRegistration;
+use App\Models\User;
+use Awssat\Visits\Models\Visit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+
+class DashboardController extends Controller
+{
+    public function totalOwners()
+    {
+        return $this->responseWithSuccess(Cache::flexible(
+            'dashboard:total:owners',
+            [
+                60,
+                120,
+            ],
+            fn () => User::whereHas('roles', fn ($query) => $query->where('name', 'owner'))->count(),
+        ));
+    }
+
+    public function totalPrograms()
+    {
+        return $this->responseWithSuccess(Cache::flexible(
+            'dashboard:total:programs',
+            [
+                60,
+                120,
+            ],
+            fn () => Program::count(),
+        ));
+    }
+
+    public function totalProgramRegister()
+    {
+        return $this->responseWithSuccess(Cache::flexible(
+            'dashboard:total:program:register',
+            [
+                60,
+                120,
+            ],
+            fn () => ProgramRegistration::count(),
+        ));
+    }
+
+    public function totalProgramViews(Request $request)
+    {
+        $request->validate([
+            'from' => 'nullable|date',
+            'to' => 'nullable|date|after_or_equal:from',
+        ]);
+
+        return $this->responseWithSuccess(Cache::flexible(
+            "dashboard:total-program-views:{$request->from}:{$request->to}",
+            [
+                60,
+                120,
+            ],
+            fn () => Visit::where('primary_key', 'visits:programs_visits_day')
+                ->when($request->from, fn ($query) => $query->whereDate('created_at', '>=', $request->from))
+                ->when($request->to, fn ($query) => $query->whereDate('created_at', '<=', $request->to))
+                ->sum('score'),
+        ));
+    }
+
+    public function top5Program(Request $request)
+    {
+        $request->validate([
+            'period' => 'required|in:minute,hour,1hours,2hours,3hours,4hours,5hours,6hours,7hours,8hours,9hours,10hours,11hours,12hours,day,week,month,year,quarter,decade,century',
+            'top' => 'required|integer|min:1|max:20',
+        ]);
+
+        return $this->responseWithSuccess(Cache::flexible(
+            "dashboard:top-5-program:{$request->period}:{$request->top}",
+            [
+                60,
+                120,
+            ],
+            fn () => visits(Program::class)
+                ->period($request->period)
+                ->top($request->top)
+                ->map(function ($model) {
+                    $model->visits_count = visits($model)->count();
+                    return $model;
+                }),
+        ));
+    }
+}

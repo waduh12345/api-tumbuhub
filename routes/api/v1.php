@@ -30,4 +30,7 @@ Route::group(['prefix' => 'v1', 'as' => 'api.v1.'], function () {
 
     // Notification Routes
     require 'v1/notification.php';
+
+    // Dashboard Routes
+    require 'v1/dashboard.php';
 });
