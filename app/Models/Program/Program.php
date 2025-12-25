@@ -75,8 +75,8 @@ class Program extends Model implements HasMedia
         return $this->hasMany(ProgramRegistration::class, 'program_id');
     }
 
-    public function visits()
+    public function visits(string $tag = 'visits')
     {
-        return visits($this)->relation();
+        return visits($this, $tag)->relation();
     }
 }
