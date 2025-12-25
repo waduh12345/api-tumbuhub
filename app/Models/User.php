@@ -33,6 +33,7 @@ class User extends Authenticatable implements HasMedia
         'password',
         'referral',
         'is_corporate',
+        'status',
     ];
 
     /**
@@ -58,6 +59,7 @@ class User extends Authenticatable implements HasMedia
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_corporate' => 'boolean',
+            'status' => \App\Enums\UserStatusEnum::class,
         ];
     }
 

@@ -11,6 +11,7 @@
     "require": {
         "php": "^8.2",
         "aaronfrancis/fast-paginate": "^2.0",
+        "awssat/laravel-visits": "^6.2",
         "laravel/folio": "^1.1",
         "laravel/fortify": "^1.30",
         "laravel/framework": "^12.0",

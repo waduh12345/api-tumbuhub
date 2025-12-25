@@ -55,7 +55,6 @@ class Program extends Model implements HasMedia
             ->sharpen(10);
     }
 
-
     public function category()
     {
         return $this->belongsTo(ProgramCategory::class, 'program_category_id');

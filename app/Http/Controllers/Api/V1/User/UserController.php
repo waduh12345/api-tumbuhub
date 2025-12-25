@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1\User;
 
+use App\Enums\UserStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Models\Spatie\Role;
 use App\Models\User;
@@ -67,7 +68,7 @@ class UserController extends Controller
             'email' => 'required|string|email|max:255|unique:users,email',
             'phone' => 'nullable|string|unique:users,phone',
             'password' => 'required|string|min:8|confirmed',
-            'status' => 'required|boolean',
+            'status' => 'required|in:'.implode(',', UserStatusEnum::toArray()),
         ]);
         $data['password'] = bcrypt($data['password']);
         $data['referral'] = randomString();
@@ -96,7 +97,7 @@ class UserController extends Controller
             'email' => 'required|string|email|max:255|unique:users,email,'.$model->id,
             'phone' => 'nullable|string|max:255|unique:users,phone,'.$model->id,
             'referral' => 'nullable|string|unique:users,referral,'.$model->id,
-            'status' => 'required|boolean',
+            'status' => 'required|in:'.implode(',', UserStatusEnum::toArray()),
         ]);
         // Assign role to user
         $role = Role::find($data['role_id']);
