@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1\Public;
+
+use App\Http\Controllers\Controller;
+use App\Models\Program\Program;
+use App\Traits\WithGetFilterDataApi;
+use Illuminate\Http\Request;
+
+class ProgramController extends Controller
+{
+    use WithGetFilterDataApi;
+
+    public function index(Request $request)
+    {
+        $model = Program::query()
+            ->with('media')
+            ->join('program_categories', 'programs.program_category_id', '=', 'program_categories.id')
+            ->join('users as owner', 'programs.owner_id', '=', 'owner.id')
+            ->select(
+                'programs.*',
+                'program_categories.name as program_category_name',
+                'owner.name as owner_name',
+            );
+
+        // Apply filters
+        if ($request->has('program_category_id')) {
+            $model->where('programs.program_category_id', $request->program_category_id);
+        }
+
+        if ($request->has('owner_id')) {
+            $model->where('programs.owner_id', $request->owner_id);
+        }
+
+        $model = $this->getDataWithFilter(
+            model: $model,
+            searchBy: [
+                'program_categories.name',
+                'owner.name',
+                'programs.title',
+                'programs.sub_title',
+                'programs.slug',
+                'programs.description',
+                'programs.parameter',
+                'programs.status',
+            ],
+            orderBy: $request?->orderBy ?? 'programs.updated_at',
+            order: $request?->order ?? 'desc',
+            paginate: $request?->paginate ?? 10,
+            searchBySpecific: $request?->searchBySpecific ?? '',
+            s: $request?->search ?? '',
+        );
+
+        // Load media URLs for each category
+        $model->each(function ($item) {
+            $original = $item->getFirstMedia('original');
+
+            $item->original = $original?->getUrl();
+            $item->avif = $original?->getUrl('avif');
+        });
+
+        return $this->responseWithSuccess($model);
+    }
+
+    public function show(Program $model)
+    {
+        // Original image
+        $original = $model->getFirstMedia('original');
+
+        $model->original = $original?->getUrl();
+        $model->avif = $original?->getUrl('avif');
+
+        // Visit
+        visits($model)->increment();
+
+        return $this->responseWithSuccess($model);
+    }
+}

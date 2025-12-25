@@ -77,6 +77,9 @@ class ProgramController extends Controller
         $model->original = $original?->getUrl();
         $model->avif = $original?->getUrl('avif');
 
+        // Visits count
+        $model->visits = visits($model)->count();
+
         return $this->responseWithSuccess($model);
     }
 

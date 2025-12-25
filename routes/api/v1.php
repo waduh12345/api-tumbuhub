@@ -24,4 +24,7 @@ Route::group(['prefix' => 'v1', 'as' => 'api.v1.'], function () {
 
     // Program Routes
     require 'v1/program.php';
+
+    // Public Routes
+    require 'v1/public.php';
 });
