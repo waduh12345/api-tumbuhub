@@ -38,6 +38,14 @@ class ProgramRegistrationController extends Controller
             $model->where('program_registrations.sales_id', $request->sales_id);
         }
 
+        // Filter by date range if provided
+        if ($request->has('from')) {
+            $model->whereDate('program_registrations.created_at', '>=', $request->from);
+        }
+        if ($request->has('to')) {
+            $model->whereDate('program_registrations.created_at', '<=', $request->to);
+        }
+
         $model = $this->getDataWithFilter(
             model: $model,
             searchBy: [
