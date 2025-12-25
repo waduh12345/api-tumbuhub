@@ -26,7 +26,8 @@ class ProgramController extends Controller
                 'programs.*',
                 'program_categories.name as program_category_name',
                 'owner.name as owner_name',
-            );
+            )
+            ->withCount('visits');
 
         // Apply filters
         if ($request->has('program_category_id')) {
@@ -78,7 +79,7 @@ class ProgramController extends Controller
         $model->avif = $original?->getUrl('avif');
 
         // Visits count
-        $model->visits = visits($model)->count();
+        $model->visits_count = $model->visits()->count();
 
         return $this->responseWithSuccess($model);
     }
