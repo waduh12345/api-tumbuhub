@@ -33,7 +33,6 @@ class UserExport implements FromCollection, ShouldQueue, WithHeadings
         ];
     }
 
-
     public function collection()
     {
         $model = User::query()

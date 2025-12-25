@@ -36,7 +36,6 @@ class ProgramRegisterExport implements FromCollection, ShouldQueue, WithHeadings
         ];
     }
 
-
     public function collection()
     {
         $model = ProgramRegistration::query()

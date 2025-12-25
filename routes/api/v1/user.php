@@ -9,6 +9,7 @@ Route::group([
 ], function () {
     // Export Import User Routes
     Route::post('/users/export', [App\Http\Controllers\Api\V1\User\Excel\UserExportImportController::class, 'export'])->name('users.export');
+    Route::post('/users/import', [App\Http\Controllers\Api\V1\User\Excel\UserExportImportController::class, 'import'])->name('users.import');
 
     // Users Routes
     Route::get('/users', [App\Http\Controllers\Api\V1\User\UserController::class, 'index'])->name('users.index');

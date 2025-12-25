@@ -23,6 +23,7 @@ Route::group([
 
     // Sales Routes
     Route::post('/sales/export', [\App\Http\Controllers\Api\V1\Program\Excel\ProgramSalesExportImportController::class, 'export'])->name('sales.export');
+    Route::post('/sales/import', [\App\Http\Controllers\Api\V1\Program\Excel\ProgramSalesExportImportController::class, 'import'])->name('sales.import');
     Route::get('/sales', [\App\Http\Controllers\Api\V1\Program\ProgramSalesController::class, 'index'])->name('sales.index');
     Route::get('/sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramSalesController::class, 'show'])->name('sales.show');
     Route::post('/sales', [\App\Http\Controllers\Api\V1\Program\ProgramSalesController::class, 'store'])->name('sales.store');

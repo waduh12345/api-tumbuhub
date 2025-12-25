@@ -40,7 +40,7 @@ class ProgramRegistrationExportImportController extends Controller
         $fromDate = $request->from ? Carbon::parse($request->from)->format('Y-m-d') : null;
         $toDate = $request->from ? Carbon::parse($request->to)->format('Y-m-d') : null;
         $programId = $request->program_id;
-        $filePath = 'exports/programs/' . time().uniqid().'_program_registrations.csv';
+        $filePath = 'exports/programs/'.time().uniqid().'_program_registrations.csv';
         (new ProgramRegisterExport(
             user: auth()->user(),
             fromDate: $fromDate,

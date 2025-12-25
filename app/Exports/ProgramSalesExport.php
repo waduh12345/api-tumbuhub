@@ -32,7 +32,6 @@ class ProgramSalesExport implements FromCollection, ShouldQueue, WithHeadings
         ];
     }
 
-
     public function collection()
     {
         $model = ProgramSales::query()
