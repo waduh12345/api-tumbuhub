@@ -33,6 +33,11 @@ class ProgramRegistrationController extends Controller
             $model->where('program_registrations.program_id', $request->program_id);
         }
 
+        // Filter by owner_id if provided
+        if ($request->has('owner_id')) {
+            $model->where('programs.owner_id', $request->owner_id);
+        }
+
         // Filter by sales_id if provided
         if ($request->has('sales_id')) {
             $model->where('program_registrations.sales_id', $request->sales_id);
