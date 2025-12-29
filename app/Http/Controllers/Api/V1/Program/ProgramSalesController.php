@@ -30,6 +30,10 @@ class ProgramSalesController extends Controller
             $model->where('program_sales.program_id', $request->program_id);
         }
 
+        if ($request->has('owner_id')) {
+            $model->where('programs.owner_id', $request->owner_id);
+        }
+
         $model = $this->getDataWithFilter(
             model: $model,
             searchBy: [
