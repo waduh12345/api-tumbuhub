@@ -54,9 +54,15 @@ class ProgramController extends Controller
         // Load media URLs for each category
         $model->each(function ($item) {
             $original = $item->getFirstMedia('original');
+            $marketingTools = $item->getFirstMedia('marketing_tools');
 
             $item->original = $original?->getUrl();
             $item->avif = $original?->getUrl('avif');
+
+            $item->marketing_tools_original = $marketingTools?->getUrl();
+            $item->marketing_tools_avif = $marketingTools?->getUrl('avif');
+
+            $item->makeHidden('media');
         });
 
         return $this->responseWithSuccess($model);
@@ -66,9 +72,15 @@ class ProgramController extends Controller
     {
         // Original image
         $original = $model->getFirstMedia('original');
+        $marketingTools = $model->getFirstMedia('marketing_tools');
 
         $model->original = $original?->getUrl();
         $model->avif = $original?->getUrl('avif');
+
+        $model->marketing_tools_original = $marketingTools?->getUrl();
+        $model->marketing_tools_avif = $marketingTools?->getUrl('avif');
+
+        $model->makeHidden('media');
 
         // Visit
         visits($model)->increment();

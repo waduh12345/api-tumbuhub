@@ -60,9 +60,15 @@ class ProgramController extends Controller
         // Load media URLs for each category
         $model->each(function ($item) {
             $original = $item->getFirstMedia('original');
+            $marketingTools = $item->getFirstMedia('marketing_tools');
 
             $item->original = $original?->getUrl();
             $item->avif = $original?->getUrl('avif');
+
+            $item->marketing_tools_original = $marketingTools?->getUrl();
+            $item->marketing_tools_avif = $marketingTools?->getUrl('avif');
+
+            $item->makeHidden('media');
         });
 
         return $this->responseWithSuccess($model);
@@ -74,9 +80,15 @@ class ProgramController extends Controller
 
         // Original image
         $original = $model->getFirstMedia('original');
+        $marketingTools = $model->getFirstMedia('marketing_tools');
 
         $model->original = $original?->getUrl();
         $model->avif = $original?->getUrl('avif');
+
+        $model->marketing_tools_original = $marketingTools?->getUrl();
+        $model->marketing_tools_avif = $marketingTools?->getUrl('avif');
+
+        $model->makeHidden('media');
 
         // Visits count
         $model->visits_count = visits($model)->count();
@@ -95,7 +107,10 @@ class ProgramController extends Controller
             'sub_title' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'parameter' => 'nullable|string|max:255',
+            'commission' => 'nullable|numeric',
+            'nominal' => 'nullable|integer',
             'image' => 'nullable|image|max:10240', // max 10MB
+            'marketing_tools' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp|max:10240', // max 10MB
             'status' => 'required|boolean',
         ]);
         $model = Program::create($data);
@@ -106,6 +121,15 @@ class ProgramController extends Controller
                 model: $model,
                 file: $request->file('image'),
                 collection: 'original',
+            );
+        }
+
+        // Handle Marketing Tools Upload
+        if ($request->hasFile('marketing_tools')) {
+            $this->saveFile(
+                model: $model,
+                file: $request->file('marketing_tools'),
+                collection: 'marketing_tools',
             );
         }
 
@@ -123,9 +147,31 @@ class ProgramController extends Controller
             'sub_title' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'parameter' => 'nullable|string|max:255',
+            'commission' => 'nullable|numeric',
+            'nominal' => 'nullable|integer',
             'image' => 'nullable|image|max:10240', // max 10MB
+            'marketing_tools' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp|max:10240', // max 10MB
             'status' => 'required|boolean',
         ]);
+
+        // Handle Media Upload
+        if ($request->hasFile('image')) {
+            $this->saveFile(
+                model: $model,
+                file: $request->file('image'),
+                collection: 'original',
+            );
+        }
+
+        // Handle Marketing Tools Upload
+        if ($request->hasFile('marketing_tools')) {
+            $this->saveFile(
+                model: $model,
+                file: $request->file('marketing_tools'),
+                collection: 'marketing_tools',
+            );
+        }
+
         $model->update($data);
 
         return $this->responseWithSuccess($model);

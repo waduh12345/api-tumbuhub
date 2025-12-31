@@ -23,10 +23,14 @@ class Program extends Model implements HasMedia
         'slug',
         'description',
         'parameter',
+        'commission',
+        'nominal',
         'status',
     ];
 
     protected $casts = [
+        'commission' => 'float',
+        'nominal' => 'integer',
         'status' => 'boolean',
     ];
 
@@ -49,6 +53,11 @@ class Program extends Model implements HasMedia
     // Media convertions
     public function registerMediaConversions(?Media $media = null): void
     {
+        if ($media?->mime_type === 'application/pdf') {
+            // No conversions for PDF files
+            return;
+        }
+
         $this->addMediaConversion('avif')
             ->nonQueued()
             ->format('avif') // Specify AVIF format
