@@ -18,6 +18,7 @@ class ProgramRegistrationController extends Controller
         $this->authorize('view'.$this->model);
 
         $model = ProgramRegistration::query()
+            ->with('context')
             ->join('programs', 'program_registrations.program_id', '=', 'programs.id')
             ->join('users as sales', 'program_registrations.sales_id', '=', 'sales.id')
             ->select(
@@ -78,7 +79,7 @@ class ProgramRegistrationController extends Controller
     {
         $this->authorize('show'.$this->model);
 
-        return $this->responseWithSuccess($model);
+        return $this->responseWithSuccess($model->load('context'));
     }
 
     public function store(Request $request)

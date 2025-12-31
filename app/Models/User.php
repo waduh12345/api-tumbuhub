@@ -104,4 +104,14 @@ class User extends Authenticatable implements HasMedia
     {
         return $this->hasMany(Program\Program::class, 'owner_id');
     }
+
+    public function referrals()
+    {
+        return $this->hasMany(User\UserReferral::class, 'referrer_id');
+    }
+
+    public function referedBy()
+    {
+        return $this->hasOne(User\UserReferral::class, 'referrable_id');
+    }
 }
