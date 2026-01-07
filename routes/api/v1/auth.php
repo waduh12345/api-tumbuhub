@@ -9,7 +9,9 @@ Route::post('/login', [App\Http\Controllers\Api\V1\Auth\AuthenticatedController:
 Route::post('/register', [App\Http\Controllers\Api\V1\Auth\RegisterController::class, 'store'])->name('register');
 
 // Reset Password
-Route::post('/password/reset', [App\Http\Controllers\Api\V1\Auth\PasswordResetController::class, 'store'])->middleware('throttle:5,1')->name('password.reset');
+Route::post('/password/reset', [App\Http\Controllers\Api\V1\Auth\PasswordResetController::class, 'store'])->name('password.reset');
+Route::put('/password/reset', [App\Http\Controllers\Api\V1\Auth\PasswordResetController::class, 'validateOtp'])->name('password.validate-otp');
+Route::post('/password/resend-otp', [App\Http\Controllers\Api\V1\Auth\PasswordResetController::class, 'resendOtp'])->name('password.resend-otp');
 
 // Must be authenticated
 Route::middleware('auth:api')->group(function () {
