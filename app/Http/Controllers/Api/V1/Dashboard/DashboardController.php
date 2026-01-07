@@ -86,6 +86,7 @@ class DashboardController extends Controller
                 ->top($request->top)
                 ->map(function ($model) {
                     $model->visits_count = visits($model)->count();
+
                     return $model;
                 }),
         ));

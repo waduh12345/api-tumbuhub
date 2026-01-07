@@ -47,6 +47,6 @@ class ProgramRegisterController extends Controller
 
         $model = ProgramSales::create($data);
 
-        return $this->responseWithSuccess($model);;
+        return $this->responseWithSuccess($model);
     }
 }

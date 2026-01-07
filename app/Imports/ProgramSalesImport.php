@@ -3,8 +3,8 @@
 namespace App\Imports;
 
 use App\Models\Program\Program;
-use App\Models\User;
 use App\Models\Program\ProgramSales;
+use App\Models\User;
 use App\Notifications\GeneralNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Collection;

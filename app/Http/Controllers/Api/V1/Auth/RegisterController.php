@@ -4,8 +4,9 @@ namespace App\Http\Controllers\Api\V1\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use Illuminate\Auth\Events\Registered;
+use App\Notifications\OtpNotification;
 use Illuminate\Http\Request;
+use Spatie\OneTimePasswords\Models\OneTimePassword;
 
 class RegisterController extends Controller
 {
@@ -26,11 +27,17 @@ class RegisterController extends Controller
             'password' => bcrypt($request->password),
         ]);
 
-        // Confirm email if needed
-        event(new Registered($user));
-
         // Assign default role
         $user->syncRoles('user');
+
+        // Send otp email
+        $oneTimePassword = $user->createOneTimePassword(5); // 5 minutes validity
+        $user->notify(
+            new OtpNotification(
+                oneTimePassword: $oneTimePassword,
+                subject: 'OTP for Email Verification',
+            )
+        );
 
         // Save activity
         activity()->performedOn($user)->causedBy($user)->event('Register')->log('Register');
@@ -39,5 +46,56 @@ class RegisterController extends Controller
             'token' => $user->createToken('API Token')->plainTextToken,
             'token_type' => 'bearer',
         ]);
+    }
+
+    public function resendOtp(Request $request)
+    {
+        $user = $request->user();
+
+        if ($user->hasVerifiedEmail()) {
+            return $this->responseWithError('Email already verified.', 400);
+        }
+
+        // Resend OTP email
+        $oneTimePassword = $user->createOneTimePassword(5); // 5 minutes validity
+        $user->notify(
+            new OtpNotification(
+                oneTimePassword: $oneTimePassword,
+                subject: 'OTP for Email Verification',
+            )
+        );
+
+        return $this->responseWithSuccess('OTP resent successfully.');
+    }
+
+    public function validateEmail(Request $request)
+    {
+        $request->validate([
+            'otp' => 'required|string',
+        ]);
+
+        $user = $request->user();
+
+        if ($user->hasVerifiedEmail()) {
+            return $this->responseWithError('Email already verified.', 400);
+        }
+
+        // Validate OTP
+        $result = OneTimePassword::query()
+            ->where('authenticatable_type', User::class)
+            ->where('authenticatable_id', $user->id)
+            ->where('password', $request->otp)
+            ->where('expires_at', '>', now())
+            ->first();
+
+        if ($result) {
+            $user->markEmailAsVerified();
+
+            $result->delete();
+
+            return $this->responseWithSuccess('Email verified successfully.');
+        }
+
+        return $this->responseWithError('Invalid OTP.', 400);
     }
 }

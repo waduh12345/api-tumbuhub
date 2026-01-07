@@ -16,6 +16,10 @@ Route::middleware('auth:api')->group(function () {
     // Me
     Route::get('/me', [App\Http\Controllers\Api\V1\Auth\AuthenticatedController::class, 'me'])->name('me');
 
+    // Validate Register Email
+    Route::put('/register', [App\Http\Controllers\Api\V1\Auth\RegisterController::class, 'validateEmail'])->name('register.validate-email');
+    Route::post('/register/resend-otp', [App\Http\Controllers\Api\V1\Auth\RegisterController::class, 'resendOtp'])->name('register.resend-otp');
+
     // Update profile
     Route::put('/me', [App\Http\Controllers\Api\V1\Auth\AuthenticatedController::class, 'update'])->name('me.update');
 
