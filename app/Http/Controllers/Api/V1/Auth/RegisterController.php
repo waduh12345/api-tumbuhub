@@ -17,6 +17,7 @@ class RegisterController extends Controller
             'email' => 'required|email|unique:users,email',
             'phone' => 'required|numeric|unique:users,phone',
             'password' => 'required|string|min:8|confirmed',
+            'role' => 'required|string|in:owner,sales,user',
         ]);
 
         $user = User::create([
@@ -28,7 +29,7 @@ class RegisterController extends Controller
         ]);
 
         // Assign default role
-        $user->syncRoles('user');
+        $user->syncRoles([$request->role]);
 
         // Send otp email
         $oneTimePassword = $user->createOneTimePassword(5); // 5 minutes validity
