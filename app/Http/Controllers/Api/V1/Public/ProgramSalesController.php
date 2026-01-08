@@ -17,6 +17,11 @@ class ProgramSalesController extends Controller
         $model = ProgramSales::query()
             ->where('program_id', $program->id);
 
+        // Filter by email if provided
+        if ($request->has('email')) {
+            $model->where('email', $request->email);
+        }
+
         $model = $this->getDataWithFilter(
             model: $model,
             searchBy: [
