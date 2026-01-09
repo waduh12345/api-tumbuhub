@@ -52,6 +52,11 @@ class ProgramRegistrationController extends Controller
             $model->whereDate('program_registrations.created_at', '<=', $request->to);
         }
 
+        // Filter by email if provided
+        if ($request->has('email')) {
+            $model->where('program_registrations.email', $request->email);
+        }
+
         $model = $this->getDataWithFilter(
             model: $model,
             searchBy: [

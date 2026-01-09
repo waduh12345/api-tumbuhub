@@ -88,4 +88,9 @@ class Program extends Model implements HasMedia
     {
         return visits($this, $tag)->relation();
     }
+
+    public function likes()
+    {
+        return $this->morphMany(\App\Models\User\UserLike::class, 'likeable');
+    }
 }
