@@ -38,6 +38,10 @@ class ProgramController extends Controller
             $model->where('programs.owner_id', $request->owner_id);
         }
 
+        if ($request->has('status')) {
+            $model->where('programs.status', $request->status);
+        }
+
         $model = $this->getDataWithFilter(
             model: $model,
             searchBy: [
