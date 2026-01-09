@@ -17,4 +17,12 @@ Route::group([
 
     // Program Sales Routes
     Route::get('/programs/{program}/sales', [\App\Http\Controllers\Api\V1\Public\ProgramSalesController::class, 'index'])->name('programs.sales.index');
+
+    // Top Programs Routes
+    Route::get('/top-programs', [\App\Http\Controllers\Api\V1\Public\ProgramTopController::class, 'index'])->name('top-programs.index');
+    Route::get('/top-programs/{model}', [\App\Http\Controllers\Api\V1\Public\ProgramTopController::class, 'show'])->name('top-programs.show');
+
+    // Top Program Sales Routes
+    Route::get('/top-sales', [\App\Http\Controllers\Api\V1\Public\ProgramSalesTopController::class, 'index'])->name('top-sales.index');
+    Route::get('/top-sales/{model}', [\App\Http\Controllers\Api\V1\Public\ProgramSalesTopController::class, 'show'])->name('top-sales.show');
 });
