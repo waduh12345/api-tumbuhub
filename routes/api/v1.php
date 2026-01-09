@@ -36,4 +36,7 @@ Route::group(['prefix' => 'v1', 'as' => 'api.v1.'], function () {
 
     // Like Routes
     require 'v1/like.php';
+
+    // Invite Routes
+    require 'v1/invite.php';
 });

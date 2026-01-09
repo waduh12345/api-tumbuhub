@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User\UserLike;
 use App\Traits\WithGetFilterDataApi;
 use Illuminate\Http\Request;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx\Rels;
 
 class LikeController extends Controller
 {

@@ -53,6 +53,7 @@ return [
     */
 
     'url' => env('APP_URL', 'http://localhost'),
+    'main_url' => env('APP_MAIN_URL', 'http://localhost:3000'),
 
     /*
     |--------------------------------------------------------------------------
