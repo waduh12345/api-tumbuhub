@@ -116,4 +116,9 @@ class User extends Authenticatable implements HasMedia, MustVerifyEmail
     {
         return $this->hasOne(User\UserReferral::class, 'referrable_id');
     }
+
+    public function likes()
+    {
+        return $this->hasMany(User\UserLike::class);
+    }
 }

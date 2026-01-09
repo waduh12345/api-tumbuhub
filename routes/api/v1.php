@@ -33,4 +33,7 @@ Route::group(['prefix' => 'v1', 'as' => 'api.v1.'], function () {
 
     // Dashboard Routes
     require 'v1/dashboard.php';
+
+    // Like Routes
+    require 'v1/like.php';
 });
