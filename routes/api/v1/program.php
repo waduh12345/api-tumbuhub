@@ -37,4 +37,18 @@ Route::group([
     Route::post('/registrations', [\App\Http\Controllers\Api\V1\Program\ProgramRegistrationController::class, 'store'])->name('registrations.store');
     Route::put('/registrations/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramRegistrationController::class, 'update'])->name('registrations.update');
     Route::delete('/registrations/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramRegistrationController::class, 'destroy'])->name('registrations.destroy');
+
+    // Program Top
+    Route::get('/top-programs', [\App\Http\Controllers\Api\V1\Program\ProgramTopController::class, 'index'])->name('top-programs.index');
+    Route::get('/top-programs/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramTopController::class, 'show'])->name('top-programs.show');
+    Route::post('/top-programs', [\App\Http\Controllers\Api\V1\Program\ProgramTopController::class, 'store'])->name('top-programs.store');
+    Route::put('/top-programs/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramTopController::class, 'update'])->name('top-programs.update');
+    Route::delete('/top-programs/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramTopController::class, 'destroy'])->name('top-programs.destroy');
+
+    // Program Sales Top
+    Route::get('/top-sales', [\App\Http\Controllers\Api\V1\Program\ProgramSalesTopController::class, 'index'])->name('top-sales.index');
+    Route::get('/top-sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramSalesTopController::class, 'show'])->name('top-sales.show');
+    Route::post('/top-sales', [\App\Http\Controllers\Api\V1\Program\ProgramSalesTopController::class, 'store'])->name('top-sales.store');
+    Route::put('/top-sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramSalesTopController::class, 'update'])->name('top-sales.update');
+    Route::delete('/top-sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramSalesTopController::class, 'destroy'])->name('top-sales.destroy');
 });
