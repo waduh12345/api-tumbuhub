@@ -40,8 +40,8 @@ class ProgramRegistration extends Model
         return $this->belongsTo(\App\Models\User::class, 'sales_id');
     }
 
-    // public function referral()
-    // {
-    //     return $this->morphOne(\App\Models\User\UserReferral::class, 'context');
-    // }
+    public function referral()
+    {
+        return $this->morphOne(\App\Models\User\UserReferral::class, 'context');
+    }
 }
