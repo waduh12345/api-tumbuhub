@@ -20,7 +20,7 @@ class ProgramRegistrationController extends Controller
         $model = ProgramRegistration::query()
             ->with('context')
             ->join('programs', 'program_registrations.program_id', '=', 'programs.id')
-            ->leftJoin('users as sales', 'program_registrations.sales_id', '=', 'sales.id')
+            ->join('users as sales', 'program_registrations.sales_id', '=', 'sales.id')
             ->select(
                 'program_registrations.*',
                 'programs.title as program_name',
