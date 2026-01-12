@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Program\ProgramRegistration;
 use App\Models\Program\ProgramSales;
+use App\Models\User;
 use App\Models\User\UserReferral;
 use Illuminate\Http\Request;
 
