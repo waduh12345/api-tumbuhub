@@ -42,6 +42,6 @@ class ProgramRegistration extends Model
 
     public function referral()
     {
-        return $this->morphOne(\App\Models\User\UserReferral::class, 'context');
+        return $this->morphOne(\App\Models\User\UserReferral::class, 'contextable');
     }
 }
