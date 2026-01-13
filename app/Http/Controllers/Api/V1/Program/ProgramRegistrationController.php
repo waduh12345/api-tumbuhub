@@ -18,9 +18,9 @@ class ProgramRegistrationController extends Controller
         $this->authorize('view'.$this->model);
 
         $model = ProgramRegistration::query()
-            ->with('context')
+            ->with(['referral', 'program.media'])
             ->join('programs', 'program_registrations.program_id', '=', 'programs.id')
-            ->leftJoin('users as sales', 'program_registrations.sales_id', '=', 'sales.id')
+            ->join('users as sales', 'program_registrations.sales_id', '=', 'sales.id')
             ->select(
                 'program_registrations.*',
                 'programs.title as program_name',
@@ -76,6 +76,23 @@ class ProgramRegistrationController extends Controller
             searchBySpecific: $request?->searchBySpecific ?? '',
             s: $request?->search ?? '',
         );
+
+        // Transform data to include media URLs from program
+        $model->getCollection()->transform(function ($item) {
+            $program = $item->program;
+            $original = $program?->getFirstMedia('original');
+            $marketingTools = $program?->getFirstMedia('marketing_tools');
+
+            $item->original = $original?->getUrl();
+            $item->avif = $original?->getUrl('avif');
+
+            $item->marketing_tools_original = $marketingTools?->getUrl();
+            $item->marketing_tools_avif = $marketingTools?->getUrl('avif');
+
+            $item->makeHidden('program');
+
+            return $item;
+        });
 
         return $this->responseWithSuccess($model);
     }

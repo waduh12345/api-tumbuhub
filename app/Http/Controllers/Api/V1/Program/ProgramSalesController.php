@@ -35,6 +35,11 @@ class ProgramSalesController extends Controller
             $model->where('programs.owner_id', $request->owner_id);
         }
 
+        // Filter by email if provided
+        if ($request->has('email')) {
+            $model->where('program_sales.email', $request->email);
+        }
+
         $model = $this->getDataWithFilter(
             model: $model,
             searchBy: [

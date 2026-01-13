@@ -22,20 +22,29 @@ class ProgramRegisterController extends Controller
             'referral' => 'nullable|string|max:255|exists:users,referral',
         ]);
 
+        // If referral is provided, get sales_id from the user
+        if ($request->filled('referral')) {
+            $user = User::where('referral', $request->input('referral'))->first();
+            if ($user) {
+                $data['sales_id'] = $user->id;
+            }
+        }
+
+        unset($data['referral']);
+
         $model = ProgramRegistration::create($data);
 
         // Store referral if provided
-        if ($request->filled('referral')) {
-            $user = User::where('referral', $request->input('referral'))->first();
+        if (isset($user) && $user) {
             UserReferral::create([
                 'referrer_id' => $user->id,
-                'referrable_id' => null,
+                'referrable_id' => $user->id,
                 'context_type' => ProgramRegistration::class,
                 'context_id' => $model->id,
             ]);
         }
 
-        return $this->responseWithSuccess($model->load('referral'));
+        return $this->responseWithSuccess($model->load(['sales', 'referral']));
     }
 
     public function storeAffiliate(Request $request)
