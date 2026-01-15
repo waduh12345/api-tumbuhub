@@ -20,12 +20,15 @@ class RegisterController extends Controller
             'role' => 'required|string|in:owner,sales,user',
         ]);
 
+        $status = $request->role === 'owner' ? \App\Enums\UserStatusEnum::INACTIVE : \App\Enums\UserStatusEnum::ACTIVE;
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'phone' => $request->phone,
             'referral' => randomString(),
             'password' => bcrypt($request->password),
+            'status' => $status,
         ]);
 
         // Assign default role

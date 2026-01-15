@@ -141,6 +141,21 @@ class UserController extends Controller
         return $this->responseWithSuccess($model);
     }
 
+    public function updateStatus(Request $request)
+    {
+        $this->authorize('validate'.$this->model);
+
+        $request->validate([
+            'user' => 'required|array',
+            'user.*' => 'required|exists:users,id',
+            'status' => 'required|in:'.implode(',', UserStatusEnum::toArray()),
+        ]);
+
+        User::whereIn('id', $request->user)->update(['status' => $request->status]);
+
+        return $this->responseWithSuccess('User status updated successfully.');
+    }
+
     public function destroy(User $model)
     {
         $this->authorize('delete'.$this->model);

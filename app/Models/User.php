@@ -37,6 +37,7 @@ class User extends Authenticatable implements HasMedia, MustVerifyEmail
         'referral',
         'is_corporate',
         'status',
+        'tipe_owner_id',
     ];
 
     /**
@@ -120,5 +121,10 @@ class User extends Authenticatable implements HasMedia, MustVerifyEmail
     public function likes()
     {
         return $this->hasMany(User\UserLike::class);
+    }
+
+    public function typeOwner()
+    {
+        return $this->belongsTo(\App\Models\TypeOwner::class, 'tipe_owner_id');
     }
 }

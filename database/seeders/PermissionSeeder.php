@@ -69,6 +69,8 @@ class PermissionSeeder extends Seeder
         $roleUser = Role::findOrCreate('user', $this->guardName);
         $roleOwner = Role::findOrCreate('owner', $this->guardName);
         $roleSales = Role::findOrCreate('sales', $this->guardName);
+        $roleClientManager = Role::findOrCreate('client_manager', $this->guardName);
+        $roleClientDirector = Role::findOrCreate('client_director', $this->guardName);
 
         // Loop through each model and create permissions
         foreach ($this->prefixPermission as $permission) {
