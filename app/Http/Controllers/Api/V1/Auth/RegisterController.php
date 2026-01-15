@@ -13,9 +13,9 @@ class RegisterController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'nullable|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'phone' => 'required|numeric|unique:users,phone',
+            'phone' => 'nullable|numeric|unique:users,phone',
             'password' => 'required|string|min:8|confirmed',
             'role' => 'required|string|in:owner,sales,user',
         ]);
