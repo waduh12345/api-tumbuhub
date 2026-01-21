@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Api\V1\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Models\Program\Program;
 use App\Models\Program\ProgramRegistration;
+use App\Models\Program\ProgramView;
 use App\Models\User;
-use Awssat\Visits\Models\Visit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
@@ -61,10 +61,13 @@ class DashboardController extends Controller
                 60,
                 120,
             ],
-            fn () => Visit::where('primary_key', 'visits:programs_visits_day')
-                ->when($request->from, fn ($query) => $query->whereDate('created_at', '>=', $request->from))
-                ->when($request->to, fn ($query) => $query->whereDate('created_at', '<=', $request->to))
-                ->sum('score'),
+            fn () => ProgramView::when($request->from, function ($query) use ($request) {
+                $query->whereDate('created_at', '>=', $request->from);
+            })
+            ->when($request->to, function ($query) use ($request) {
+                $query->whereDate('created_at', '<=', $request->to);
+            })
+            ->sum('views'),
         ));
     }
 
@@ -89,7 +92,7 @@ class DashboardController extends Controller
                 ->top($request->top)
             )
                 ->map(function (Program $model) use ($year) {
-                    $model->visits_count = visits($model)->count();
+                    $model->visits_count = $model->views()->sum('views');
 
                     // Performace
                     $monthlyData = [];
@@ -99,10 +102,15 @@ class DashboardController extends Controller
                             ->whereYear('created_at', $year)
                             ->whereMonth('created_at', $month)
                             ->count();
+                        $totalViews = ProgramView::where('program_id', $model->id)
+                            ->whereYear('created_at', $year)
+                            ->whereMonth('created_at', $month)
+                            ->sum('views');
 
                         $monthlyData[] = [
                             'month' => $month,
                             'registrations' => $totalRegistration,
+                            'views' => $totalViews,
                         ];
                     }
 
