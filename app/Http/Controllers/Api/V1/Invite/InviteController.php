@@ -40,7 +40,7 @@ class InviteController extends Controller
             ->where('email', $email)
             ->first();
 
-        if (!$sales) {
+        if (! $sales) {
             ProgramSales::create([
                 'program_id' => $program->id,
                 'email' => $email,

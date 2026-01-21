@@ -91,4 +91,69 @@ class DashboardController extends Controller
                 }),
         ));
     }
+
+    public function topSales(Request $request)
+    {
+        $request->validate([
+            'top' => 'required|integer|min:1|max:20',
+        ]);
+
+        return $this->responseWithSuccess(Cache::flexible(
+            "dashboard:top-sales:{$request->top}",
+            [
+                60,
+                120,
+            ],
+            function () use ($request) {
+                $sales = User::whereHas('roles', fn ($query) => $query->where('name', 'sales'))
+                    ->withCount('programRegistrations')
+                    ->orderBy('program_registrations_count', 'desc')
+                    ->limit($request->top)
+                    ->get();
+
+                return $sales;
+            },
+        ));
+    }
+
+    public function monthlyUserGrowth(Request $request)
+    {
+        $request->validate([
+            'year' => 'required|integer|min:2000|max:2100',
+        ]);
+
+        return $this->responseWithSuccess(Cache::flexible(
+            "dashboard:monthly-user-growth:{$request->year}",
+            [
+                60,
+                120,
+            ],
+            function () use ($request) {
+                $data = [];
+                for ($month = 1; $month <= 12; $month++) {
+                    $totalOwners = User::whereHas('roles', fn ($query) => $query->where('name', 'owner'))
+                        ->whereYear('created_at', $request->year)
+                        ->whereMonth('created_at', $month)
+                        ->count();
+                    $totalSales = User::whereHas('roles', fn ($query) => $query->where('name', 'sales'))
+                        ->whereYear('created_at', $request->year)
+                        ->whereMonth('created_at', $month)
+                        ->count();
+                    $totalUsers = User::whereHas('roles', fn ($query) => $query->where('name', 'user'))
+                        ->whereYear('created_at', $request->year)
+                        ->whereMonth('created_at', $month)
+                        ->count();
+
+                    $data[] = [
+                        'month' => $month,
+                        'total_owners' => $totalOwners,
+                        'total_sales' => $totalSales,
+                        'total_users' => $totalUsers,
+                    ];
+                }
+
+                return $data;
+            },
+        ));
+    }
 }
