@@ -95,10 +95,8 @@ class ProgramController extends Controller
         $model->owner_name = $model->owner?->name;
         $model->owner_email = $model->owner?->email;
 
-        // Total user register (join ke program_register)
-        $model->total_user_register = \DB::table('program_registrations')
-            ->where('program_id', $model->id)
-            ->count();
+        // Total user register
+        $model->total_user_register = $model->programRegistrations()->count();
 
         return $this->responseWithSuccess($model);
     }
