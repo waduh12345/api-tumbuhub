@@ -75,17 +75,38 @@ class DashboardController extends Controller
             'top' => 'required|integer|min:1|max:20',
         ]);
 
+        $year = $request->year ?? now()->year;
+
         return $this->responseWithSuccess(Cache::flexible(
             "dashboard:top-5-program:{$request->period}:{$request->top}",
             [
                 60,
                 120,
             ],
-            fn () => visits(Program::class)
+            fn () => collect(
+                visits(Program::class)
                 ->period($request->period)
                 ->top($request->top)
-                ->map(function ($model) {
+            )
+                ->map(function (Program $model) use ($year) {
                     $model->visits_count = visits($model)->count();
+
+                    // Performace
+                    $monthlyData = [];
+
+                    for ($month = 1; $month <= 12; $month++) {
+                        $totalRegistration = ProgramRegistration::where('program_id', $model->id)
+                            ->whereYear('created_at', $year)
+                            ->whereMonth('created_at', $month)
+                            ->count();
+
+                        $monthlyData[] = [
+                            'month' => $month,
+                            'registrations' => $totalRegistration,
+                        ];
+                    }
+
+                    $model->performance = $monthlyData;
 
                     return $model;
                 }),

@@ -93,4 +93,9 @@ class Program extends Model implements HasMedia
     {
         return $this->morphMany(\App\Models\User\UserLike::class, 'likeable');
     }
+
+    public function views()
+    {
+        return $this->hasMany(ProgramView::class, 'program_id');
+    }
 }

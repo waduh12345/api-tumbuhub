@@ -91,12 +91,22 @@ class ProgramController extends Controller
         // Visit
         visits($model)->increment();
 
+        // Visit Program views
+        $programView = $model->views()->whereDate('created_at', now()->toDateString())->first();
+        if ($programView) {
+            $programView->increment('views');
+        } else {
+            $model->views()->create([
+                'views' => 1,
+            ]);
+        }
+
         // Add owner_name and owner_email
         $model->owner_name = $model->owner?->name;
         $model->owner_email = $model->owner?->email;
 
         // Total user register
-        $model->total_user_register = $model->programRegistrations()->count();
+        $model->total_user_register = $model->registrations()->count();
 
         return $this->responseWithSuccess($model);
     }
