@@ -74,6 +74,8 @@ class ProgramController extends Controller
 
     public function show(Program $model)
     {
+        $model->load('owner');
+
         // Original image
         $original = $model->getFirstMedia('original');
         $marketingTools = $model->getFirstMedia('marketing_tools');
@@ -84,10 +86,19 @@ class ProgramController extends Controller
         $model->marketing_tools_original = $marketingTools?->getUrl();
         $model->marketing_tools_avif = $marketingTools?->getUrl('avif');
 
-        $model->makeHidden('media');
+        $model->makeHidden(['media', 'owner']);
 
         // Visit
         visits($model)->increment();
+
+        // Add owner_name and owner_email
+        $model->owner_name = $model->owner?->name;
+        $model->owner_email = $model->owner?->email;
+
+        // Total user register (join ke program_register)
+        $model->total_user_register = \DB::table('program_registrations')
+            ->where('program_id', $model->id)
+            ->count();
 
         return $this->responseWithSuccess($model);
     }

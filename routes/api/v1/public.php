@@ -11,6 +11,10 @@ Route::group([
     Route::post('/programs/register', [\App\Http\Controllers\Api\V1\Public\ProgramRegisterController::class, 'store'])->name('program.store');
     Route::post('/programs/sales', [\App\Http\Controllers\Api\V1\Public\ProgramRegisterController::class, 'storeAffiliate'])->name('program.sales.store');
 
+    // Program Categories Routes
+    Route::get('/program-categories', [\App\Http\Controllers\Api\V1\Public\ProgramCategoryController::class, 'index'])->name('program-categories.index');
+    Route::get('/program-categories/{model}', [\App\Http\Controllers\Api\V1\Public\ProgramCategoryController::class, 'show'])->name('program-categories.show');
+
     // Programs Routes
     Route::get('/programs', [\App\Http\Controllers\Api\V1\Public\ProgramController::class, 'index'])->name('programs.index');
     Route::get('/programs/{model}', [\App\Http\Controllers\Api\V1\Public\ProgramController::class, 'show'])->name('programs.show');

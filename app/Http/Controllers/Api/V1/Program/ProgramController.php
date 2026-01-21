@@ -82,6 +82,9 @@ class ProgramController extends Controller
     {
         $this->authorize('show'.$this->model);
 
+        // Eager load owner relation
+        $model->load('owner');
+
         // Original image
         $original = $model->getFirstMedia('original');
         $marketingTools = $model->getFirstMedia('marketing_tools');
@@ -96,6 +99,10 @@ class ProgramController extends Controller
 
         // Visits count
         $model->visits_count = visits($model)->count();
+
+        // Add owner_name and owner_email
+        $model->owner_name = $model->owner?->name;
+        $model->owner_email = $model->owner?->email;
 
         return $this->responseWithSuccess($model);
     }
