@@ -92,12 +92,19 @@ class ProgramController extends Controller
         visits($model)->increment();
 
         // Visit Program views
-        $programView = $model->views()->whereDate('created_at', now()->toDateString())->first();
+        $programView = $model->views()
+            ->whereDate('created_at', now())
+            ->where('ip', request()->ip())
+            ->where('user_agent', request()->userAgent())
+            ->first();
+
         if ($programView) {
             $programView->increment('views');
         } else {
             $model->views()->create([
                 'views' => 1,
+                'ip' => request()->ip(),
+                'user_agent' => request()->userAgent(),
             ]);
         }
 

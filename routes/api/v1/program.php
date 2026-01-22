@@ -20,6 +20,7 @@ Route::group([
     Route::post('/programs', [\App\Http\Controllers\Api\V1\Program\ProgramController::class, 'store'])->name('programs.store');
     Route::put('/programs/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramController::class, 'update'])->name('programs.update');
     Route::delete('/programs/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramController::class, 'destroy'])->name('programs.destroy');
+    Route::post('/programs/share/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramController::class, 'share'])->name('programs.share');
 
     // Sales Routes
     Route::post('/sales/export', [\App\Http\Controllers\Api\V1\Program\Excel\ProgramSalesExportImportController::class, 'export'])->name('sales.export');

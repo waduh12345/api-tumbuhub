@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(App\Models\Program\Program::class)->constrained()->cascadeOnDelete();
             $table->unsignedBigInteger('views')->default(0);
+            $table->string('ip');
+            $table->text('user_agent')->nullable();
             $table->timestamps();
         });
     }

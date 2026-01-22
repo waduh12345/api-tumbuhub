@@ -194,4 +194,38 @@ class ProgramController extends Controller
 
         return $this->responseWithSuccess($model->delete());
     }
+
+    public function share(Request $request, Program $model)
+    {
+        $request->validate([
+            'shared_to' => 'required|string|max:255',
+        ]);
+
+        $share = $model->shares()
+            ->where('shared_to', $request->shared_to)
+            ->where('shared_by', auth()->id())
+            ->where('ip', $request->ip())
+            ->where('user_agent', $request->userAgent())
+            ->whereDate('created_at', now())
+            ->first();
+
+        // Allow only one share per 30 minutes
+        if ($share) {
+            if ($share->created_at->diffInMinutes(now()) < 30) {
+                return $this->responseWithError('You have already shared this program recently.', 429);
+            } else {
+                $share->increment('shares');
+            }
+        } else {
+            $model->shares()->create([
+                'shared_by' => auth()->id(),
+                'shared_to' => $request->shared_to,
+                'share_count' => 1,
+                'ip' => $request->ip(),
+                'user_agent' => $request->userAgent(),
+            ]);
+        }
+
+        return $this->responseWithSuccess(message: 'Program shared successfully.');
+    }
 }

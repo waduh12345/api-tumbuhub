@@ -9,6 +9,8 @@ class ProgramView extends Model
     protected $fillable = [
         'program_id',
         'views',
+        'ip',
+        'user_agent',
     ];
 
     public function program()
