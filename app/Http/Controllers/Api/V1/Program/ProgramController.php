@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api\V1\Program;
 
 use App\Http\Controllers\Controller;
 use App\Models\Program\Program;
-use App\Models\Program\ProgramView;
 use App\Traits\WithGetFilterDataApi;
 use App\Traits\WithMediaCollection;
 use Illuminate\Http\Request;
@@ -99,7 +98,9 @@ class ProgramController extends Controller
         $model->makeHidden('media');
 
         // Visits count
-        $model->visits_count = ProgramView::where('program_id', $model->id)->count();
+        $model->visits_count = $model->views()->count();
+        $model->shares_count = $model->shares()->count();
+        $model->registrations_count = $model->registrations()->count();
 
         // Add owner_name and owner_email
         $model->owner_name = $model->owner?->name;
