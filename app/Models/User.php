@@ -113,6 +113,11 @@ class User extends Authenticatable implements HasMedia, MustVerifyEmail
         return $this->hasMany(Program\ProgramRegistration::class, 'sales_id');
     }
 
+    public function programShares()
+    {
+        return $this->hasMany(Program\ProgramShare::class, 'shared_by');
+    }
+
     public function referrals()
     {
         return $this->hasMany(User\UserReferral::class, 'referrer_id');

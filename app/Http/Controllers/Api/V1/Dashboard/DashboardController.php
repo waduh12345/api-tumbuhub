@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Models\Program\Program;
 use App\Models\Program\ProgramRegistration;
+use App\Models\Program\ProgramShare;
 use App\Models\Program\ProgramView;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -102,6 +103,10 @@ class DashboardController extends Controller
                             ->whereYear('created_at', $year)
                             ->whereMonth('created_at', $month)
                             ->count();
+                        $totalShares = ProgramShare::where('program_id', $model->id)
+                            ->whereYear('created_at', $year)
+                            ->whereMonth('created_at', $month)
+                            ->count();
                         $totalViews = ProgramView::where('program_id', $model->id)
                             ->whereYear('created_at', $year)
                             ->whereMonth('created_at', $month)
@@ -110,6 +115,7 @@ class DashboardController extends Controller
                         $monthlyData[] = [
                             'month' => $month,
                             'registrations' => $totalRegistration,
+                            'shares' => $totalShares,
                             'views' => $totalViews,
                         ];
                     }
@@ -135,7 +141,7 @@ class DashboardController extends Controller
             ],
             function () use ($request) {
                 $sales = User::whereHas('roles', fn ($query) => $query->where('name', 'sales'))
-                    ->withCount('programRegistrations')
+                    ->withCount('programRegistrations', 'programShares')
                     ->orderBy('program_registrations_count', 'desc')
                     ->limit($request->top)
                     ->get();
