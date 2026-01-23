@@ -28,7 +28,7 @@ class ProgramController extends Controller
                 'program_categories.name as program_category_name',
                 'owner.name as owner_name',
             )
-            ->withCount('views');
+            ->withCount('views', 'shares', 'registrations');
 
         // Apply filters
         if ($request->has('program_category_id')) {
