@@ -46,15 +46,16 @@ class RegisterController extends Controller
         // Save activity
         activity()->performedOn($user)->causedBy($user)->event('Register')->log('Register');
 
-        return $this->responseWithCreated([
-            'token' => $user->createToken('API Token')->plainTextToken,
-            'token_type' => 'bearer',
-        ]);
+        return $this->responseWithCreated($user);
     }
 
     public function resendOtp(Request $request)
     {
-        $user = $request->user();
+        $request->validate([
+            'email' => 'required|email|exists:users,email',
+        ]);
+
+        $user = User::where('email', $request->email)->first();
 
         if ($user->hasVerifiedEmail()) {
             return $this->responseWithError('Email already verified.', 400);
@@ -75,10 +76,11 @@ class RegisterController extends Controller
     public function validateEmail(Request $request)
     {
         $request->validate([
+            'email' => 'required|email|exists:users,email',
             'otp' => 'required|string',
         ]);
 
-        $user = $request->user();
+        $user = User::where('email', $request->email)->first();
 
         if ($user->hasVerifiedEmail()) {
             return $this->responseWithError('Email already verified.', 400);
