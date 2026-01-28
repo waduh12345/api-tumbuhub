@@ -52,4 +52,7 @@ Route::group([
     Route::post('/top-sales', [\App\Http\Controllers\Api\V1\Program\ProgramSalesTopController::class, 'store'])->name('top-sales.store');
     Route::put('/top-sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramSalesTopController::class, 'update'])->name('top-sales.update');
     Route::delete('/top-sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramSalesTopController::class, 'destroy'])->name('top-sales.destroy');
+
+    // Shares Routes
+    Route::get('/shares', [\App\Http\Controllers\Api\V1\Program\ProgramShareController::class, 'index'])->name('shares.index');
 });
