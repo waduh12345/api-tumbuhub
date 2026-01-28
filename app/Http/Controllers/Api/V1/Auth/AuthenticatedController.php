@@ -22,11 +22,16 @@ class AuthenticatedController extends Controller
             return $this->responseWithError('Your credentials are incorrect', 422);
         }
 
+        // Check user is hasVerifiedEmail
+        if (! auth()->user()->hasVerifiedEmail()) {
+            return $this->responseWithError('Your email is not verified. Please verify your email to proceed.', 403);
+        }
+
         // Save activity
         activity()->performedOn(auth()->user())->causedBy(auth()->user())->event('Login')->log('Login');
 
         // Delete all previous tokens
-        auth()->user()->tokens()->delete();
+        // auth()->user()->tokens()->delete();
 
         return $this->responseWithSuccess([
             'token' => auth()->user()->createToken('API Token')->plainTextToken,
