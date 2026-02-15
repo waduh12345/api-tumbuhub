@@ -12,9 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('programs', function (Blueprint $table) {
-            $table->text('value_description')->nullable()->after('value');
-            $table->text('benefit_description')->nullable()->after('benefit');
-            $table->text('guide_description')->nullable()->after('benefit');
+            if (! Schema::hasColumn('programs', 'value_description')) {
+                $table->text('value_description')->nullable()->after('value');
+            }
+            if (! Schema::hasColumn('programs', 'benefit_description')) {
+                $table->text('benefit_description')->nullable()->after('benefit');
+            }
+            if (! Schema::hasColumn('programs', 'guide_description')) {
+                $table->text('guide_description')->nullable()->after('benefit');
+            }
         });
     }
 

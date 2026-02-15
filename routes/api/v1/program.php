@@ -55,4 +55,39 @@ Route::group([
 
     // Shares Routes
     Route::get('/shares', [\App\Http\Controllers\Api\V1\Program\ProgramShareController::class, 'index'])->name('shares.index');
+
+    // Program Learning Categories
+    Route::get('/learning-categories', [\App\Http\Controllers\Api\V1\Program\ProgramLearningCategoryController::class, 'index'])->name('learning-categories.index');
+    Route::get('/learning-categories/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningCategoryController::class, 'show'])->name('learning-categories.show');
+    Route::post('/learning-categories', [\App\Http\Controllers\Api\V1\Program\ProgramLearningCategoryController::class, 'store'])->name('learning-categories.store');
+    Route::put('/learning-categories/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningCategoryController::class, 'update'])->name('learning-categories.update');
+    Route::delete('/learning-categories/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningCategoryController::class, 'destroy'])->name('learning-categories.destroy');
+
+    // Program Learnings
+    Route::get('/learnings', [\App\Http\Controllers\Api\V1\Program\ProgramLearningController::class, 'index'])->name('learnings.index');
+    Route::get('/learnings/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningController::class, 'show'])->name('learnings.show');
+    Route::post('/learnings', [\App\Http\Controllers\Api\V1\Program\ProgramLearningController::class, 'store'])->name('learnings.store');
+    Route::put('/learnings/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningController::class, 'update'])->name('learnings.update');
+    Route::delete('/learnings/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningController::class, 'destroy'])->name('learnings.destroy');
+
+    // Program Learning Quizzes
+    Route::get('/learning-quizzes', [\App\Http\Controllers\Api\V1\Program\ProgramLearningQuizController::class, 'index'])->name('learning-quizzes.index');
+    Route::get('/learning-quizzes/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningQuizController::class, 'show'])->name('learning-quizzes.show');
+    Route::post('/learning-quizzes', [\App\Http\Controllers\Api\V1\Program\ProgramLearningQuizController::class, 'store'])->name('learning-quizzes.store');
+    Route::put('/learning-quizzes/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningQuizController::class, 'update'])->name('learning-quizzes.update');
+    Route::delete('/learning-quizzes/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningQuizController::class, 'destroy'])->name('learning-quizzes.destroy');
+
+    // Program Learning Sales (progress: mulai baca – started_at, completed_at)
+    Route::get('/learning-sales', [\App\Http\Controllers\Api\V1\Program\ProgramLearningSaleController::class, 'index'])->name('learning-sales.index');
+    Route::get('/learning-sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningSaleController::class, 'show'])->name('learning-sales.show');
+    Route::post('/learning-sales', [\App\Http\Controllers\Api\V1\Program\ProgramLearningSaleController::class, 'store'])->name('learning-sales.store');
+    Route::put('/learning-sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningSaleController::class, 'update'])->name('learning-sales.update');
+    Route::delete('/learning-sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningSaleController::class, 'destroy'])->name('learning-sales.destroy');
+
+    // Program Learning Quiz Sales (isi quiz – score, passed, completed_at)
+    Route::get('/learning-quiz-sales', [\App\Http\Controllers\Api\V1\Program\ProgramLearningQuizSaleController::class, 'index'])->name('learning-quiz-sales.index');
+    Route::get('/learning-quiz-sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningQuizSaleController::class, 'show'])->name('learning-quiz-sales.show');
+    Route::post('/learning-quiz-sales', [\App\Http\Controllers\Api\V1\Program\ProgramLearningQuizSaleController::class, 'store'])->name('learning-quiz-sales.store');
+    Route::put('/learning-quiz-sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningQuizSaleController::class, 'update'])->name('learning-quiz-sales.update');
+    Route::delete('/learning-quiz-sales/{model}', [\App\Http\Controllers\Api\V1\Program\ProgramLearningQuizSaleController::class, 'destroy'])->name('learning-quiz-sales.destroy');
 });

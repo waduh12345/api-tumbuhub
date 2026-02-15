@@ -11,7 +11,21 @@ class ProgramView extends Model
         'views',
         'ip',
         'user_agent',
+        'country',
+        'country_code',
+        'region',
+        'city',
+        'latitude',
+        'longitude',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'latitude' => 'float',
+            'longitude' => 'float',
+        ];
+    }
 
     public function program()
     {

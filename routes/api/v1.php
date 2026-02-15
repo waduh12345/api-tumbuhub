@@ -42,4 +42,7 @@ Route::group(['prefix' => 'v1', 'as' => 'api.v1.'], function () {
 
     // Type Owner Routes
     require 'v1/type_owner.php';
+
+    // Package Routes
+    require 'v1/package.php';
 });

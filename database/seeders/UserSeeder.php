@@ -40,5 +40,6 @@ class UserSeeder extends Seeder
 
         // Add role to the user
         $user->assignRole('user');
+        $user->markEmailAsVerified();
     }
 }

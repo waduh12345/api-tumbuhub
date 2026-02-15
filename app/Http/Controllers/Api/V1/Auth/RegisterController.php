@@ -39,7 +39,9 @@ class RegisterController extends Controller
         $user->notify(
             new OtpNotification(
                 oneTimePassword: $oneTimePassword,
-                subject: 'OTP for Email Verification',
+                subject: 'Verify Your Email',
+                purpose: 'verify your email address',
+                expiresIn: 5,
             )
         );
 
@@ -66,7 +68,9 @@ class RegisterController extends Controller
         $user->notify(
             new OtpNotification(
                 oneTimePassword: $oneTimePassword,
-                subject: 'OTP for Email Verification',
+                subject: 'Verify Your Email',
+                purpose: 'verify your email address',
+                expiresIn: 5,
             )
         );
 

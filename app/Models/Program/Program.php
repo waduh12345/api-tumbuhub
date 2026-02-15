@@ -109,4 +109,14 @@ class Program extends Model implements HasMedia
     {
         return $this->hasMany(ProgramShare::class, 'program_id');
     }
+
+    public function programLearningCategories()
+    {
+        return $this->hasMany(ProgramLearningCategory::class, 'program_id');
+    }
+
+    public function programLearnings()
+    {
+        return $this->hasMany(ProgramLearning::class, 'program_id');
+    }
 }

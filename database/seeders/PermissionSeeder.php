@@ -2,6 +2,13 @@
 
 namespace Database\Seeders;
 
+use App\Models\Package\Package;
+use App\Models\Package\PackageFeature;
+use App\Models\Program\ProgramLearning;
+use App\Models\Program\ProgramLearningCategory;
+use App\Models\Program\ProgramLearningQuiz;
+use App\Models\Program\ProgramLearningQuizSale;
+use App\Models\Program\ProgramLearningSale;
 use App\Models\Spatie\Permission;
 use App\Models\Spatie\Role;
 use App\Models\User;
@@ -45,6 +52,56 @@ class PermissionSeeder extends Seeder
     private $ownerPermissions = [
         'view'.User::class,
         'update'.User::class,
+        'view'.ProgramLearningCategory::class,
+        'show'.ProgramLearningCategory::class,
+        'create'.ProgramLearningCategory::class,
+        'update'.ProgramLearningCategory::class,
+        'delete'.ProgramLearningCategory::class,
+        'view'.ProgramLearning::class,
+        'show'.ProgramLearning::class,
+        'create'.ProgramLearning::class,
+        'update'.ProgramLearning::class,
+        'delete'.ProgramLearning::class,
+        'view'.ProgramLearningQuiz::class,
+        'show'.ProgramLearningQuiz::class,
+        'create'.ProgramLearningQuiz::class,
+        'update'.ProgramLearningQuiz::class,
+        'delete'.ProgramLearningQuiz::class,
+        'view'.ProgramLearningSale::class,
+        'show'.ProgramLearningSale::class,
+        'create'.ProgramLearningSale::class,
+        'update'.ProgramLearningSale::class,
+        'delete'.ProgramLearningSale::class,
+        'view'.ProgramLearningQuizSale::class,
+        'show'.ProgramLearningQuizSale::class,
+        'create'.ProgramLearningQuizSale::class,
+        'update'.ProgramLearningQuizSale::class,
+        'delete'.ProgramLearningQuizSale::class,
+        'view'.Package::class,
+        'show'.Package::class,
+        'create'.Package::class,
+        'update'.Package::class,
+        'delete'.Package::class,
+        'view'.PackageFeature::class,
+        'show'.PackageFeature::class,
+        'create'.PackageFeature::class,
+        'update'.PackageFeature::class,
+        'delete'.PackageFeature::class,
+        'view'.\App\Models\Package\PackageRegistration::class,
+        'show'.\App\Models\Package\PackageRegistration::class,
+        'create'.\App\Models\Package\PackageRegistration::class,
+        'update'.\App\Models\Package\PackageRegistration::class,
+        'delete'.\App\Models\Package\PackageRegistration::class,
+        'view'.\App\Models\Package\PackagePayment::class,
+        'show'.\App\Models\Package\PackagePayment::class,
+        'create'.\App\Models\Package\PackagePayment::class,
+        'update'.\App\Models\Package\PackagePayment::class,
+        'delete'.\App\Models\Package\PackagePayment::class,
+        'view'.\App\Models\Package\PackageRegistrationLog::class,
+        'show'.\App\Models\Package\PackageRegistrationLog::class,
+        'create'.\App\Models\Package\PackageRegistrationLog::class,
+        'update'.\App\Models\Package\PackageRegistrationLog::class,
+        'delete'.\App\Models\Package\PackageRegistrationLog::class,
     ];
 
     // List sales permissions

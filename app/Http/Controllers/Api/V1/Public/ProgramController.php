@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Program\Program;
 use App\Traits\WithGetFilterDataApi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class ProgramController extends Controller
 {
@@ -21,7 +22,8 @@ class ProgramController extends Controller
                 'programs.*',
                 'program_categories.name as program_category_name',
                 'owner.name as owner_name',
-            );
+            )
+            ->withCount('views', 'shares');
 
         // Apply filters
         if ($request->has('program_category_id')) {
@@ -100,13 +102,28 @@ class ProgramController extends Controller
 
         if ($programView) {
             $programView->increment('views');
+
+            // Update location if not set
+            if (! $programView->country) {
+                $location = $this->getLocationFromIp(request()->ip());
+                if ($location) {
+                    $programView->update($location);
+                }
+            }
         } else {
+            $location = $this->getLocationFromIp(request()->ip());
+
             $model->views()->create([
                 'views' => 1,
                 'ip' => request()->ip(),
                 'user_agent' => request()->userAgent(),
+                ...$location,
             ]);
         }
+
+        // Visits count
+        $model->visits_count = $model->views()->count();
+        $model->shares_count = $model->shares()->count();
 
         // Add owner_name and owner_email
         $model->owner_name = $model->owner?->name;
@@ -116,5 +133,38 @@ class ProgramController extends Controller
         $model->total_user_register = $model->registrations()->count();
 
         return $this->responseWithSuccess($model);
+    }
+
+    /**
+     * Get location data from IP address using ip-api.com
+     *
+     * @return array<string, mixed>
+     */
+    private function getLocationFromIp(string $ip): array
+    {
+        try {
+            // Skip for local/private IPs
+            if (in_array($ip, ['127.0.0.1', '::1']) || filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+                return [];
+            }
+
+            $response = Http::timeout(3)->get("http://ip-api.com/json/{$ip}?fields=status,country,countryCode,regionName,city,lat,lon");
+
+            if ($response->successful() && $response->json('status') === 'success') {
+                return [
+                    'country' => $response->json('country'),
+                    'country_code' => $response->json('countryCode'),
+                    'region' => $response->json('regionName'),
+                    'city' => $response->json('city'),
+                    'latitude' => $response->json('lat'),
+                    'longitude' => $response->json('lon'),
+                ];
+            }
+        } catch (\Exception $e) {
+            // Silently fail - location is not critical
+            report($e);
+        }
+
+        return [];
     }
 }

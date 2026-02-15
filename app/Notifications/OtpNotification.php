@@ -16,7 +16,9 @@ class OtpNotification extends Notification
      */
     public function __construct(
         public readonly OneTimePassword $oneTimePassword,
-        public readonly string $subject = 'Your One Time Password'
+        public readonly string $subject = 'Your Verification Code',
+        public readonly string $purpose = 'verify your email address',
+        public readonly int $expiresIn = 5,
     ) {}
 
     /**
@@ -35,9 +37,12 @@ class OtpNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject($this->subject)
+            ->subject($this->subject.' - OTP: '.$this->oneTimePassword->password)
             ->markdown('mail.otp', [
                 'oneTimePassword' => $this->oneTimePassword,
+                'user' => $notifiable,
+                'purpose' => $this->purpose,
+                'expiresIn' => $this->expiresIn,
             ]);
     }
 }
